@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "LawGenAI - API Collection for Spring Boot Backend",
+    "description": "Comprehensive Postman collection for LawGenAI Spring Boot backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "User Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"roles\": [\"USER\"]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/auth/signup"
+          }
+        },
+        {
+          "name": "User Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.accessToken) {",
+                  "    pm.collectionVariables.set(\"accessToken\", jsonData.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Legal Case Management",
+      "item": [
+        { "name": "Create Case", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"title\": \"Case Title\",\n  \"description\": \"Case description\",\n  \"courtName\": \"Supreme Court\",\n  \"judge\": \"Judge Name\",\n  \"lawyersInvolved\": [\"Lawyer1\", \"Lawyer2\"],\n  \"caseStatus\": \"Ongoing\",\n  \"filedDate\": \"2024-01-01\",\n  \"verdictDate\": \"2024-12-31\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/cases" } },
+        { "name": "Get All Cases", "request": { "method": "GET", "url": "{{baseUrl}}/api/cases" } },
+        { "name": "Get Case by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/cases/:id", "variable": [{ "key": "id", "value": "1" }] } },
+        { "name": "Update Case", "request": { "method": "PUT", "body": { "mode": "raw", "raw": "{\n  \"caseStatus\": \"Closed\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/cases/:id", "variable": [{ "key": "id", "value": "1" }] } },
+        { "name": "Delete Case", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/cases/:id", "variable": [{ "key": "id", "value": "1" }] } },
+        { "name": "Search Cases", "request": { "method": "GET", "url": { "host": ["{{baseUrl}}"], "path": ["api", "cases", "search"], "query": [{ "key": "keyword", "value": "property" }] } } },
+        { "name": "Filter Cases", "request": { "method": "GET", "url": { "host": ["{{baseUrl}}"], "path": ["api", "cases", "filter"], "query": [{ "key": "courtName", "value": "Supreme" }, { "key": "caseStatus", "value": "Ongoing" }, { "key": "filedDate", "value": "2024-01-01" }] } } }
+      ]
+    },
+    {
+      "name": "3. Case Outcome Prediction",
+      "item": [
+        { "name": "Predict Outcome", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"caseId\": 1,\n  \"caseFactsSummary\": \"Summary of case facts\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/predictions" } },
+        { "name": "Get Prediction by Case ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/predictions/:caseId", "variable": [{ "key": "caseId", "value": "1" }] } }
+      ]
+    },
+    {
+      "name": "4. Document Management",
+      "item": [
+        { "name": "Upload Document", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }, { "key": "caseId", "value": "1", "type": "text" }] }, "url": "{{baseUrl}}/api/documents/upload" } },
+        { "name": "Get All Documents", "request": { "method": "GET", "url": "{{baseUrl}}/api/documents" } },
+        { "name": "Download Document", "request": { "method": "GET", "url": "{{baseUrl}}/api/documents/:id/download", "variable": [{ "key": "id", "value": "1" }] } },
+        { "name": "Delete Document", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/documents/:id", "variable": [{ "key": "id", "value": "1" }] } }
+      ]
+    },
+    {
+      "name": "5. Case Timeline Events",
+      "item": [
+        { "name": "Create Timeline Event", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"caseId\": 1,\n  \"eventTitle\": \"Hearing\",\n  \"description\": \"Court hearing\",\n  \"eventDate\": \"2024-05-01\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/timeline-events" } },
+        { "name": "Get Events by Case", "request": { "method": "GET", "url": "{{baseUrl}}/api/timeline-events/case/:caseId", "variable": [{ "key": "caseId", "value": "1" }] } },
+        { "name": "Update Timeline Event", "request": { "method": "PUT", "body": { "mode": "raw", "raw": "{\n  \"eventTitle\": \"Updated Hearing\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/timeline-events/:eventId", "variable": [{ "key": "eventId", "value": "1" }] } },
+        { "name": "Delete Timeline Event", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/timeline-events/:eventId", "variable": [{ "key": "eventId", "value": "1" }] } }
+      ]
+    },
+    {
+      "name": "6. Judge Profiling",
+      "item": [
+        { "name": "Get Judge Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/judge-profiling/:judgeName", "variable": [{ "key": "judgeName", "value": "JudgeName" }] } }
+      ]
+    },
+    {
+      "name": "7. AI & Legal Analysis",
+      "item": [
+        { "name": "Generate Legal Arguments", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"issue\": \"Contract Breach\",\n  \"caseType\": \"Civil\",\n  \"facts\": \"Case facts\",\n  \"jurisdiction\": \"State\",\n  \"precedentCaseIds\": [\"id1\", \"id2\"]\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/legal-arguments" } },
+        { "name": "Find Relevant Precedents", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"caseId\": 1,\n  \"legalIssue\": \"Property Dispute\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/legal-precedents" } },
+        { "name": "Recommend Strategies", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"caseId\": 1,\n  \"legalIssue\": \"Property Dispute\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/strategies/recommend" } },
+        { "name": "Summarize Text", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"text\": \"Long text to summarize\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/summarizer" } },
+        { "name": "Analyze Verdict", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"caseId\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/verdict-analysis" } }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:9090", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" }
+  ]
+}
